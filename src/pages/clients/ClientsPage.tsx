@@ -142,7 +142,7 @@ export const Clients: React.FC<ClientsProps> = ({
     );
 
     const [activeViewSection, setActiveViewSection] = useState<ClientsSectionKey>('clients');
-    const [clientTab, setClientTab] = useState<ClientTabType>('this-month');
+    const [clientTab, setClientTab] = useState<ClientTabType>('all');
     const [activeStatModal, setActiveStatModal] = useState<StatModalType>(null);
     const [showAllDues, setShowAllDues] = useState(false);
     const [isExporting, setIsExporting] = useState(false);
@@ -309,13 +309,13 @@ export const Clients: React.FC<ClientsProps> = ({
             transactions,
             packages,
             userProfile,
-            monthFilter,
+            monthFilter: '',
         });
         const doc = await buildReportPdf(input);
         const blob = doc.output('blob');
         const blobUrl = URL.createObjectURL(blob);
         return { blobUrl, filename: input.filename };
-    }, [filteredClientData, transactions, packages, userProfile, monthFilter]);
+    }, [filteredClientData, transactions, packages, userProfile]);
 
     const handleOpenQrModal = (client: Client) => {
         const path = window.location.pathname.replace(/index\.html$/, '');
@@ -333,7 +333,7 @@ export const Clients: React.FC<ClientsProps> = ({
         currentMonthEvents,
         clientStatusDonutData,
         newClientsChartData,
-    } = useClientsPageViews(clients, allClientData, monthFilter);
+    } = useClientsPageViews(clients, allClientData, filteredClientData, monthFilter);
 
     const handleDeleteProject = async (projectId: string) => {
         if (

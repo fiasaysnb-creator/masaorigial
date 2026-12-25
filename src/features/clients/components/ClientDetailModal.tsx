@@ -16,6 +16,7 @@ import { useClientDetailModal } from '../hooks/useClientDetailModal';
 import { ClientDetailHeroHeader } from './detail/ClientDetailHeroHeader';
 import { ClientDetailInvoiceTab } from './detail/ClientDetailInvoiceTab';
 import { ClientDetailPaymentsTab } from './detail/ClientDetailPaymentsTab';
+import ContractTab from './detail/ContractTab';
 import ManageExpenseTemplatesModal from './ManageExpenseTemplatesModal';
 import ManageTemplatesModal from './ManageTemplatesModal';
 
@@ -88,10 +89,11 @@ const ClientDetailModal: React.FC<ClientDetailModalProps> = ({
     if (!client) return null;
 
     const totalProjects = detail.clientProjects.length;
-    const tabs: { key: 'events' | 'payments' | 'invoice'; label: string; icon: React.ReactNode }[] = [
-        { key: 'events', label: `Acara Pernikahan (${totalProjects})`, icon: <FolderKanbanIcon className="w-4 h-4" /> },
-        { key: 'payments', label: 'Pembayaran & Transaksi', icon: <HistoryIcon className="w-4 h-4" /> },
-        { key: 'invoice', label: `Invoice (${totalProjects})`, icon: <FileTextIcon className="w-4 h-4" /> },
+    const tabs: { key: 'events' | 'payments' | 'invoice' | 'contract'; label: string; icon: React.ReactNode }[] = [
+        { key: 'events', label: `Acara (${totalProjects})`, icon: <FolderKanbanIcon className="w-4 h-4 flex-shrink-0" /> },
+        { key: 'payments', label: 'Pembayaran', icon: <HistoryIcon className="w-4 h-4 flex-shrink-0" /> },
+        { key: 'invoice', label: `Invoice (${totalProjects})`, icon: <FileTextIcon className="w-4 h-4 flex-shrink-0" /> },
+        { key: 'contract', label: 'Kontrak Kerja', icon: <i className="fas fa-file-contract text-[13px] leading-none" aria-hidden="true" /> },
     ];
 
     return (
@@ -103,20 +105,26 @@ const ClientDetailModal: React.FC<ClientDetailModalProps> = ({
                 onSharePortal={onSharePortal}
             />
 
-            <div className="flex gap-1.5 p-1 bg-brand-bg rounded-xl border border-brand-border mb-4">
-                {tabs.map(tab => (
-                    <button
-                        key={tab.key}
-                        onClick={() => detail.setActiveTab(tab.key)}
-                        className={`flex-1 inline-flex items-center justify-center py-2 px-3 rounded-lg text-xs font-semibold transition-all duration-200 ${
-                            detail.activeTab === tab.key
-                                ? 'bg-brand-surface text-brand-accent shadow-sm border border-brand-border'
-                                : 'text-brand-text-secondary hover:text-brand-text-primary'
-                        }`}
-                    >
-                        <span>{tab.label}</span>
-                    </button>
-                ))}
+            <div className="overflow-x-auto -mx-1 px-1 pb-1 mb-3">
+                <div className="flex gap-1.5 p-1 bg-brand-bg rounded-xl border border-brand-border min-w-max sm:min-w-0">
+                    {tabs.map(tab => (
+                        <button
+                            key={tab.key}
+                            type="button"
+                            onClick={() => detail.setActiveTab(tab.key)}
+                            className={`flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors duration-200 ${
+                                detail.activeTab === tab.key
+                                    ? 'bg-brand-surface text-brand-accent shadow-sm border border-brand-border'
+                                    : 'text-brand-text-secondary hover:text-brand-text-primary hover:bg-brand-surface/60'
+                            }`}
+                        >
+                            <span className={detail.activeTab === tab.key ? 'text-brand-accent' : 'text-brand-text-secondary'}>
+                                {tab.icon}
+                            </span>
+                            <span>{tab.label}</span>
+                        </button>
+                    ))}
+                </div>
             </div>
 
             <div className="pb-4">
@@ -212,6 +220,15 @@ const ClientDetailModal: React.FC<ClientDetailModalProps> = ({
                         onOpenManageTemplates={() => detail.setShowManageTemplates(true)}
                         onOpenManageExpenseTemplates={() => detail.setShowManageExpenseTemplates(true)}
                         onViewReceipt={onViewReceipt}
+                    />
+                )}
+
+                {detail.activeTab === 'contract' && (
+                    <ContractTab
+                        client={client}
+                        projects={detail.clientProjects}
+                        packages={packages}
+                        profile={profile}
                     />
                 )}
 

@@ -78,7 +78,7 @@ export function useClientDetailModal({
     setCards,
     setPockets,
 }: UseClientDetailModalParams) {
-    const [activeTab, setActiveTab] = useState<'events' | 'payments' | 'invoice'>('events');
+    const [activeTab, setActiveTab] = useState<'events' | 'payments' | 'invoice' | 'contract'>('events');
     const [newPayments, setNewPayments] = useState<Record<string, ProjectPaymentDraft>>({});
     const [paymentProofFiles, setPaymentProofFiles] = useState<Record<string, File | null>>({});
     const [savingPaymentProjectId, setSavingPaymentProjectId] = useState<string | null>(null);
@@ -92,6 +92,19 @@ export function useClientDetailModal({
     const [selectedAddPkg, setSelectedAddPkg] = useState<Record<string, string>>({});
     const [showManageTemplates, setShowManageTemplates] = useState(false);
     const [showManageExpenseTemplates, setShowManageExpenseTemplates] = useState(false);
+    const [contractData, setContractData] = useState<{
+      clientName: string;
+      clientAddress: string;
+      packageName: string;
+      packagePrice: number;
+      duration: string;
+    }>({
+      clientName: '',
+      clientAddress: '',
+      packageName: '',
+      packagePrice: 0,
+      duration: '',
+    });
 
     const { templates } = useExtraChargeTemplates();
     const { templates: expenseTemplates } = useExpenseTemplates();
@@ -516,5 +529,7 @@ export function useClientDetailModal({
         handleDeleteCharge,
         handleStartEditCharge,
         handleSaveEditCharge,
+        contractData,
+        setContractData,
     };
 }

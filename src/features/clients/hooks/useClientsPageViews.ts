@@ -6,15 +6,15 @@ import { getCurrentMonthKey } from '../utils/clientLedger';
 export const useClientsPageViews = (
     clients: Client[],
     allClientData: ClientWithSummary[],
+    filteredClientData: ClientWithSummary[],
     monthFilter: string,
 ) => {
     const clientsWithDues = useMemo(() => {
-        const currentMonthKey = getCurrentMonthKey();
         return allClientData
             .flatMap(client => {
-                const matchingProjects = monthFilter
-                    ? client.projects.filter(project => project.date?.slice(0, 7) === monthFilter)
-                    : client.projects.filter(project => project.date?.slice(0, 7) === currentMonthKey);
+                const matchingProjects = client.projects.filter(
+                    project => !monthFilter || project.date?.slice(0, 7) === monthFilter,
+                );
                 const totalProjectValue = matchingProjects.reduce(
                     (sum, project) => sum + (Number(project.totalCost) || 0),
                     0,
@@ -47,7 +47,7 @@ export const useClientsPageViews = (
 
     const currentMonthEvents = useMemo(() => {
         const currentMonthKey = getCurrentMonthKey();
-        return allClientData
+        return filteredClientData
             .flatMap(client =>
                 client.projects
                     .filter(project => project.date?.slice(0, 7) === currentMonthKey)
@@ -67,7 +67,7 @@ export const useClientsPageViews = (
             .sort((left, right) =>
                 (right.mostRecentProject?.date || '').localeCompare(left.mostRecentProject?.date || ''),
             );
-    }, [allClientData]);
+    }, [filteredClientData]);
 
     const clientStatusDonutData = useMemo(() => {
         const statusCounts = clients.reduce((acc, client) => {

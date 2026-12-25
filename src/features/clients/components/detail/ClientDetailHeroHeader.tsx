@@ -24,50 +24,50 @@ export const ClientDetailHeroHeader: React.FC<ClientDetailHeroHeaderProps> = ({
 
     return (
         <div
-            className="relative rounded-2xl overflow-hidden mb-3 sm:mb-5 shadow-lg shadow-blue-500/20 bg-cover bg-center"
+            className="relative overflow-hidden rounded-2xl border border-brand-border/30 bg-brand-accent mb-4 bg-cover bg-center"
             style={profile.publicPageConfig?.backgroundImages?.clientDetail ? { backgroundImage: `url(${profile.publicPageConfig.backgroundImages.clientDetail})` } : undefined}
         >
-            <div className="absolute inset-0 bg-black/50 pointer-events-none" />
-            <div className="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-white/5 pointer-events-none" />
-            <div className="absolute -bottom-6 -left-6 w-28 h-28 rounded-full bg-white/5 pointer-events-none" />
+            <div className="absolute inset-0 bg-black/55 pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-px bg-white/20 pointer-events-none" />
 
-            <div className="relative flex flex-col items-center gap-2.5 p-2.5 sm:flex-row sm:items-center sm:gap-5 sm:p-6">
-                <div className="w-16 h-16 sm:w-48 sm:h-48 rounded-xl sm:rounded-2xl overflow-hidden bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0 shadow-inner border border-white/30">
-                    {client.avatarUrl ? (
-                        <img src={client.avatarUrl} alt={`${client.name} avatar`} className="w-full h-full object-cover" loading="lazy" decoding="async" />
-                    ) : (
-                        <span className="text-white font-black text-base sm:text-2xl tracking-tight select-none">{initials}</span>
-                    )}
-                </div>
+            <div className="relative flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
+                <div className="flex items-center gap-4 min-w-0">
+                    <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden bg-white/15 backdrop-blur-sm flex items-center justify-center flex-shrink-0 border border-white/25">
+                        {client.avatarUrl ? (
+                            <img src={client.avatarUrl} alt={`Foto ${client.name}`} className="h-full w-full object-cover" loading="lazy" decoding="async" />
+                        ) : (
+                            <span className="text-white font-bold text-lg sm:text-2xl tracking-tight select-none">{initials}</span>
+                        )}
+                    </div>
 
-                <div className="flex w-full min-w-0 flex-1 flex-col items-center gap-2 sm:gap-3 text-center sm:items-start sm:text-left">
-                    <div className="w-full">
-                        <h2 className="text-sm sm:text-2xl font-black text-white leading-tight break-words">{client.name}</h2>
-                        <div className="mt-1 flex flex-wrap justify-center gap-1.5 sm:justify-start sm:gap-2">
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-white/15 text-white text-[9px] sm:text-[10px] font-semibold border border-white/20">
+                    <div className="min-w-0 flex-1">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">Detail Pengantin</p>
+                        <h2 className="mt-1 text-lg sm:text-2xl font-bold text-white leading-tight break-words">{client.name}</h2>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                            <span className="inline-flex items-center min-h-[28px] px-2.5 py-1 rounded-full bg-white/12 text-white text-[11px] font-medium border border-white/20">
                                 Terdaftar {new Date(client.since).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
                             </span>
                         </div>
                     </div>
+                </div>
 
-                    <div className="flex gap-1.5 sm:gap-2 flex-shrink-0">
-                        <button
-                            onClick={() => onEditClient(client)}
-                            className="h-7 sm:h-9 px-2 inline-flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[9px] sm:text-xs font-semibold whitespace-nowrap transition-all active:scale-90"
-                            title="Edit Pengantin"
-                        >
-                            <PencilIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                            <span>Edit Pengantin</span>
-                        </button>
-                        <button
-                            onClick={() => onSharePortal(client)}
-                            className="h-7 sm:h-9 px-2 inline-flex items-center justify-center gap-1.5 rounded-lg sm:rounded-xl solid-green border border-green-700 text-white text-[9px] sm:text-xs font-semibold whitespace-nowrap transition-all active:scale-90"
-                            title="Bagikan Portal"
-                        >
-                            <Share2Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                            <span>Bagikan Portal</span>
-                        </button>
-                    </div>
+                <div className="flex flex-col sm:flex-row gap-2 sm:ml-auto sm:flex-shrink-0">
+                    <button
+                        type="button"
+                        onClick={() => onEditClient(client)}
+                        className="min-h-[44px] px-4 inline-flex items-center justify-center gap-2 rounded-xl bg-white/12 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                    >
+                        <PencilIcon className="w-4 h-4" />
+                        <span>Edit Pengantin</span>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => onSharePortal(client)}
+                        className="min-h-[44px] px-4 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-500/40 text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                    >
+                        <Share2Icon className="w-4 h-4" />
+                        <span>Bagikan Portal</span>
+                    </button>
                 </div>
             </div>
         </div>
